@@ -1,22 +1,42 @@
-## `travelTo(creep, goal, options?)`
 
-Move creep to `goal`.
-
-### Arguments
+# Arguments
+## creep.travelTo(creep, goal, options)
+### Move creep to `goal`.
 argument | type | description
 --- | --- | ---
 `creep` | Creep | The creep you want to move.
 `goal` | Object | Object with a property `pos: RoomPosition`.
 `options` | Object | Optional object with one or more of properties described below
 
-### Options
+## creep.MoveOffRoad(target, dist)
+### Moves a creep to an off road location near the target
+argument | type | description
+--- | --- | ---
+`target` | Object | Your target.
+`dist` | Number | Minimum distance to target
+*Warning: This is a beta function and is CPU intensive.
+
+## Room.GetDistanceToRoom(destination)
+### Gets walking (not linear) distance to a room
+argument | type | description
+--- | --- | ---
+`destination` | room name | Destination room.
+
+## RoomPosition.FindPathTo(destination, options)
+### Gets pathway from one object to another.
+argument | type | description
+--- | --- | ---
+`destination` | Object | Destination object
+`options` | Object | Optional object with one or more of properties described below
+
+## Options
 
 property | type | description
 --- | --- | ---
 `priority` | number | Priority of the creeps movement task. If a creep of a lower value is in the way of a target and can't move any closer to it, the lower priority creep will switch positions with the higher priority creep. Default is 1.
-`ignoreRoads` | boolean | Creeps won't prefer roads above plains (will still prefer them to swamps). Default is `false`. (Note: If the creep has enough move parts that it wont be charged any fatigue, then it will always be overridden to true.)
+`ignoreRoads` | boolean | Creeps won't prefer roads above plains (will still prefer them to swamps). Default is `false`.
 `ignoreCreeps` | boolean | Will not path around other creeps. Default is `true`.
-`offRoad` | boolean | Creeps won't prefer plains or roads over swamps, all costs will be 1. Default is `false`. (Note: If the creep has enough move parts that it wont be charged any fatigue, then it will always be overridden to true.)
+`offRoad` | boolean | Creeps won't prefer plains or roads over swamps, all costs will be 1. Default is `false`.
 `stuckValue` | boolean | Number of ticks of non-movement before a creep considers itself stuck. Default is 2.
 `ignoreStructures` | boolean | Will not path around structures. Default is `false`.
 `preferHighway` | boolean | Creep prefer to travel along highway (empty rooms in between sectors). Default is `false`
