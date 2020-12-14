@@ -1,20 +1,23 @@
 
 # Arguments
-## creep.travelTo(creep, goal, options)
+## creep.Move(target, range, priority, opts = {})
 ### Move creep to `goal`.
 argument | type | description
 --- | --- | ---
-`creep` | Creep | The creep you want to move.
-`goal` | Object | Object with a property `pos: RoomPosition`.
+`target` | Object | Where you want to go
+`distance` | Number | The minimum distance to move to. 3 is good for building/repairing while 1 is good for things like harvesting, transferring, and withdrawing. Default is 1.
+`priority` | Number | The priority of this creeps task. High priority will swap lower priority creeps out of the way when pushing isn't an option. Default is 1.
 `options` | Object | Optional object with one or more of properties described below
+*Also works for PowerCreeps
 
-## creep.MoveOffRoad(target, dist)
+## creep.MoveOffRoad(target, distance, priority)
 ### Moves a creep to an off road location near the target
 argument | type | description
 --- | --- | ---
 `target` | Object | Your target.
-`dist` | Number | Minimum distance to target
-*Warning: This is a beta function and is CPU intensive.
+`distance` | Number | Minimum distance to target. See Move()
+priority` | Number | The priority of this creeps task. See Move()
+*Also works for PowerCreeps
 
 ## Room.GetDistanceToRoom(destination)
 ### Gets walking (not linear) distance to a room
@@ -33,16 +36,14 @@ argument | type | description
 
 property | type | description
 --- | --- | ---
-`priority` | number | Priority of the creeps movement task. If a creep of a lower value is in the way of a target and can't move any closer to it, the lower priority creep will switch positions with the higher priority creep. Default is 1.
-`ignoreRoads` | boolean | Creeps won't prefer roads above plains (will still prefer them to swamps). Default is `false`.
+`ignoreRoads` | boolean | Creeps won't prefer roads above plains (will still prefer them to swamps). Default is `false` unless a creep will not gain fatigue from moving on plains, then it is always `true`.
 `ignoreCreeps` | boolean | Will not path around other creeps. Default is `true`.
-`offRoad` | boolean | Creeps won't prefer plains or roads over swamps, all costs will be 1. Default is `false`.
+`offRoad` | boolean | Creeps won't prefer plains or roads over swamps, all costs will be 1. Default is `false` unless a creep will not gain fatigue from moving on swamps, then it is always `true`.
 `stuckValue` | boolean | Number of ticks of non-movement before a creep considers itself stuck. Default is 2.
 `ignoreStructures` | boolean | Will not path around structures. Default is `false`.
-`preferHighway` | boolean | Creep prefer to travel along highway (empty rooms in between sectors). Default is `false`
+`preferHighway` | boolean | Creep prefer to travel along highway (empty rooms in between sectors).
 `allowHostile` | boolean | Hostile rooms will be included in path. Default is `false`.
 `allowSK` | boolean | SourceKeeper rooms will be included in path. (if `false`, SK rooms will still be taken if they are they only viable path). Default is `false`.
-`range` | number | Range to `goal` before it is considered reached. The default is 1.
 `obstacles` | Object[] | Array of objects with property `{pos: RoomPosition}` that represent positions to avoid.
 `roomCallback` | function | Callback function that accepts two arguments, roomName (string) and matrix (CostMatrix) and returns a CostMatrix or boolean. Used for overriding the default `PathFinder` callback. If it returns `false`, that room will be excluded. If it returns a matrix, it will be used in place of the default matrix. If it returns undefined the default matrix will be used instead. 
 `routeCallback` | function | Callback function that accepts one argument, roomName (string) and returns a number representing the foundRoute value that roomName. Used for overriding the `findRoute` callback. If it returns a number that value will be used to influence the route. If it returns undefined it will use the default value.
