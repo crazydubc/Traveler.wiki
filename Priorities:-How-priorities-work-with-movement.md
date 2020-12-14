@@ -1,0 +1,6 @@
+# Priorities
+## Usage
+Both the Move() and MoveOffRoad() function have an embedded call that will cache the creeps target, and check if the creep needs to move. For this reason you SHOULD ALWAYS call one of these function every tick whether you need to move or not. Traveler will cache the target and if that creep is in range it will return with no movement intent cost added.
+
+## How priorities work
+The priority argument tell traveler how important that creeps task is compared to it's friends. When a creep is blocking another creep, the creep will ask the 'blocker' to move it's ass! If the creep can move to a free space near the target, it will 'push' out of the way. When this fails, the priorities kick in. If the blocked creep has a higher priority than the 'blocker', it will swap positions and force the blocker to repath. If the priority is the same or less than the blocker, the blocked creep will be forced to repath. This can take any numeric value (including negatives). Default priority is `1`.
