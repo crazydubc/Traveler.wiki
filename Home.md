@@ -19,6 +19,15 @@ argument | type | description
 priority` | Number | The priority of this creeps task. See Move()
 *Also works for PowerCreeps
 
+## creep.MoveToShard(shard, room, priority)
+### Moves a creep to the nearest room on a different shard. See wiki page for more.
+argument | type | description
+--- | --- | ---
+`shard` | String | Destination shard
+`room` | String | Target room on destination shard. Traveler will use this to find the closest portal room to this room when arriving at the new shard.
+priority` | Number | The priority of this creeps task. See Move()
+*Also works for PowerCreeps
+
 ## Room.GetDistanceToRoom(destination)
 ### Gets walking (not linear) distance to a room
 argument | type | description
