@@ -16,7 +16,7 @@ argument | type | description
 --- | --- | ---
 `target` | Object | Your target.
 `distance` | Number | Minimum distance to target. See Move()
-priority` | Number | The priority of this creeps task. See Move()
+`priority` | Number | The priority of this creeps task. See Move()
 *Also works for PowerCreeps
 
 ## creep.MoveToShard(shard, room, priority)
