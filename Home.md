@@ -25,7 +25,7 @@ argument | type | description
 --- | --- | ---
 `shard` | String | Destination shard
 `room` | String | Target room on destination shard. Traveler will use this to find the closest portal room to this room when arriving at the new shard.
-priority` | Number | The priority of this creeps task. See Move()
+`priority` | Number | The priority of this creeps task. See Move()
 *Also works for PowerCreeps
 
 ## Room.GetDistanceToRoom(destination)
