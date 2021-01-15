@@ -1,6 +1,6 @@
 # MoveToShard()
 ## Getting started
-Traveler will cache portals found in Memory.Traveler for reference when using this function. In order to maximize it's effectiveness and reduce travel distance, you should be scouting. The more portals located, the better traveler will be at finding the shortest route to the target room... But no promises.
+Traveler will cache portals found in Memory.Traveler for reference when using this function. In order to maximize it's effectiveness and reduce travel distance. Scouting is not needed as the script will pull all shard portal info from LOAN.
 
 ## What it doesn't do
 -Manage your creeps memory after it moves to a different shard (that is on you!).
